@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Главная - Бальные танцы{% endblock %}
+
+{% block content %}
+<div class="hero">
+    <h1>Искусство бальных танцев</h1>
+    <p>Изучайте фигуры, технику и стили спортивных бальных танцев</p>
+</div>
+
+<section class="dance-styles">
+    <h2>Стили танцев</h2>
+    <div class="styles-grid">
+        {% for style_key, style in dance_styles.items() %}
+        <div class="style-card">
+            <h3>{{ style.name }}</h3>
+            <p>{{ style.description }}</p>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="popular-dances">
+    <h2>Популярные танцы</h2>
+    <div class="dances-grid">
+        {% for dance_key, dance in dances.items() %}
+        <a href="{{ url_for('dance_detail', dance_name=dance_key) }}" class="dance-card">
+            <h3>{{ dance.name }}</h3>
+            <p class="dance-style">{{ dance_styles[dance.style].name }}</p>
+            <p class="dance-level">Мин. уровень танцора: {{ dance.level }}</p>
+            <p class="dance-description">{{ dance.description }}</p>
+            <span class="view-more">Смотреть фигуры →</span>
+        </a>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="quick-links">
+    <h2>Быстрый доступ</h2>
+    <div class="links-grid">
+        <a href="{{ url_for('figures') }}" class="quick-link">
+            <h3>Все фигуры</h3>
+            <p>Полный каталог танцевальных фигур</p>
+        </a>
+        <a href="{{ url_for('figures') }}?dance_type=waltz" class="quick-link">
+            <h3>Фигуры вальса</h3>
+            <p>Классические фигуры медленного вальса</p>
+        </a>
+        <a href="{{ url_for('figures') }}?dance_type=cha_cha" class="quick-link">
+            <h3>Фигуры ча-ча-ча</h3>
+            <p>Энергичные латинские комбинации</p>
+        </a>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,368 @@
+{% extends "base.html" %}
+
+{% block title %}{{ figure.name }} - {{ dance.name }}{% endblock %}
+
+{% block content %}
+<div class="figure-detail-container">
+
+    <div class="figure-navigation">
+        <a href="{{ url_for('dance_detail', dance_name=dance_key) }}" class="back-button">
+            ← Назад к {{ dance.name }}
+        </a>
+        <div class="figure-counter">
+            Фигура {{ figure_index + 1 }} из {{ total_figures }}
+        </div>
+    </div>
+
+
+    <div class="figure-header">
+        <h1>{{ figure.name }}</h1>
+        <p class="dance-context">Техническое описание фигуры из танца: {{ dance.name }}</p>
+        <p class="style-info">Стиль: {{ dance.style }}</p>
+    </div>
+
+
+    <div class="basic-figure-info">
+        <p><strong>Количество шагов:</strong> {{ figure.steps }}</p>
+        <p><strong>Мин. уровень танцора:</strong>
+            <span class="difficulty difficulty-{{ figure.difficulty.lower() }}">
+                {{ figure.difficulty }}
+            </span>
+        </p>
+    </div>
+
+
+    {% if dance_style == 'standard' and has_technical_data %}
+    <div class="technical-table-container">
+        <h2 class="table-title">Техническое описание фигуры</h2>
+
+        <table class="technical-table standard-table">
+
+            <thead>
+                <tr class="table-header">
+                    <th class="step-col">Шаг</th>
+                    <th class="position-col">Позиция</th>
+                    <th class="footwork-col">Работа стопы</th>
+                    <th class="alignment-col">Построение</th>
+                    <th class="turn-col">Поворот</th>
+                    <th class="rise-fall-col">Подъемы и снижения</th>
+                    <th class="cbm-col">СВМ</th>
+                    <th class="sway-col">Свей</th>
+                    <th class="rhythm-col">Ритм</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr class="section-header">
+                    <td colspan="9">
+                        <strong>ПАРТНЕР</strong>
+                    </td>
+                </tr>
+
+
+                {% for step in figure.technical_data.partner %}
+                <tr class="step-row">
+                    <td class="step-number">{{ step.step }}</td>
+                    <td class="position">{{ step.position }}</td>
+                    <td class="footwork">{{ step.footwork }}</td>
+                    <td class="alignment">{{ step.alignment }}</td>
+                    <td class="turn">{{ step.turn }}</td>
+                    <td class="rise-fall">{{ step.rise_fall }}</td>
+                    <td class="cbm">{{ step.cbm }}</td>
+                    <td class="sway">{{ step.sway if step.sway else '' }}</td>
+                    <td class="rhythm">{{ step.rhythm }}</td>
+                </tr>
+                {% endfor %}
+
+
+                <tr class="section-header">
+                    <td colspan="9">
+                        <strong>ПАРТНЕРША</strong>
+                    </td>
+                </tr>
+
+
+                {% for step in figure.technical_data.partner_second %}
+                <tr class="step-row">
+                    <td class="step-number">{{ step.step }}</td>
+                    <td class="position">{{ step.position }}</td>
+                    <td class="footwork">{{ step.footwork }}</td>
+                    <td class="alignment">{{ step.alignment }}</td>
+                    <td class="turn">{{ step.turn }}</td>
+                    <td class="rise-fall">{{ step.rise_fall }}</td>
+                    <td class="cbm">{{ step.cbm }}</td>
+                    <td class="sway">{{ step.sway if step.sway else '' }}</td>
+                    <td class="rhythm">{{ step.rhythm }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+
+        <div class="table-legend standard-legend">
+            <h4>Обозначения (Standard):</h4>
+            <div class="legend-grid">
+                <div class="legend-item">
+                    <span class="legend-label">ПН/ЛН:</span>
+                    <span class="legend-text">Правая/левая нога</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-label">вп/нз:</span>
+                    <span class="legend-text">вперед/назад</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-label">ВП/ВЛ:</span>
+                    <span class="legend-text">Вправо/влево</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-label">КН/К/Н/НК:</span>
+                    <span class="legend-text">Каблук-носок/Каблук/ Носок/Носок-каблук</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-label">БПС:</span>
+                    <span class="legend-text">Без подъема в стопе</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-label">ДС/ДЦ:</span>
+                    <span class="legend-text">Диагональ стены/Диагональ центра</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-label">ПП/ППДК:</span>
+                    <span class="legend-text">Променадная позиция/Позиция против движения корпуса</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-label">ЛТ:</span>
+                    <span class="legend-text">Линия танца</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-label">СВМ:</span>
+                    <span class="legend-text">Сгибание в начале движения</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    {% elif dance_style == 'latin' and has_technical_data %}
+    <div class="technical-table-container">
+        <h2 class="table-title">{{ figure.technical_data.title }}</h2>
+
+        <table class="technical-table latin-table">
+
+            <thead>
+                <tr class="table-header">
+                    <th class="step-col">Шаг №</th>
+                    <th class="rhythm-col">РИТМ</th>
+                    <th class="beat-col">ДОЛЯ ТАКТА</th>
+                    <th class="position-col">ПОЗИЦИИ СТОП</th>
+                    <th class="footwork-col">РАБОТА СТОПЫ</th>
+                    <th class="action-col">ВЫПОЛНЯЕМОЕ ДЕЙСТВИЕ</th>
+                    <th class="turn-col">ПОВОРОТ КОРПУСА</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr class="section-header">
+                    <td colspan="7">
+                        <strong>ПАРТНЕР</strong>
+                    </td>
+                </tr>
+
+
+                {% for step in figure.technical_data.partner %}
+                <tr class="step-row">
+                    <td class="step-number">{{ step.step }}</td>
+                    <td class="rhythm">{{ step.rhythm }}</td>
+                    <td class="beat">{{ step.beat }}</td>
+                    <td class="position">{{ step.position }}</td>
+                    <td class="footwork">{{ step.footwork }}</td>
+                    <td class="action">{{ step.action }}</td>
+                    <td class="turn">{{ step.turn }}</td>
+                </tr>
+                {% endfor %}
+
+                {% if figure.technical_data.note %}
+                <tr class="note-row">
+                    <td colspan="7">
+                        <strong>{{ figure.technical_data.note }}</strong>
+                    </td>
+                </tr>
+                {% endif %}
+
+
+                <tr class="section-header">
+                    <td colspan="7">
+                        <strong>ПАРТНЕРША</strong>
+                    </td>
+                </tr>
+
+
+                {% for step in figure.technical_data.partner_second %}
+                <tr class="step-row">
+                    <td class="step-number">{{ step.step }}</td>
+                    <td class="rhythm">{{ step.rhythm }}</td>
+                    <td class="beat">{{ step.beat }}</td>
+                    <td class="position">{{ step.position }}</td>
+                    <td class="footwork">{{ step.footwork }}</td>
+                    <td class="action">{{ step.action }}</td>
+                    <td class="turn">{{ step.turn }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+
+        <div class="table-legend latin-legend">
+            <h4>Обозначения (Latin):</h4>
+            <div class="legend-grid">
+                <div class="legend-item">
+                    <span class="legend-label">ПН/ЛН:</span>
+                    <span class="legend-text">Правая/левая нога</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-label">an/in:</span>
+                    <span class="legend-text">Направление движения</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-label">П/пол/Н:</span>
+                    <span class="legend-text">Палец/полупалец/носок</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-label">и:</span>
+                    <span class="legend-text">Половинная доля такта</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-label">вп/нз:</span>
+                    <span class="legend-text">Вперед/назад</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-label">ВП/ВЛ:</span>
+                    <span class="legend-text">Вправо, влево</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-label">РИТМ:</span>
+                    <span class="legend-text">Часть такта (1, 2, 3, 4 или a)</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    {% elif not has_technical_data %}
+    <div class="no-technical-data">
+        <p>Техническое описание для этой фигуры пока не добавлено.</p>
+        <p>Основные параметры: {{ figure.steps }} шагов, мин. уроветь танцора: {{ figure.difficulty }}</p>
+    </div>
+    {% endif %}
+
+
+    {% if has_technical_data and figure.technical_data.connections %}
+    <div class="figure-connections">
+        <div class="connections-grid">
+            <div class="connection-section">
+                <h3>Предшествующие фигуры</h3>
+
+                {% if dance_style == 'standard' %}
+                <div class="connection-group">
+                    <h4>Associate:</h4>
+                    <ul>
+                        {% for connection in figure.technical_data.connections.previous.associate %}
+                        <li>{{ connection }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                <div class="connection-group">
+                    <h4>Member:</h4>
+                    <ul>
+                        {% for connection in figure.technical_data.connections.previous.member %}
+                        <li>{{ connection }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+
+                {% elif dance_style == 'latin' %}
+                <div class="connection-group">
+                    <h4>Базовые фигуры:</h4>
+                    <ul>
+                        {% for connection in figure.technical_data.connections.previous.basic %}
+                        <li>{{ connection }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% endif %}
+            </div>
+
+            <div class="connection-section">
+                <h3>Последующие фигуры</h3>
+
+                {% if dance_style == 'standard' %}
+                <div class="connection-group">
+                    <h4>Associate:</h4>
+                    <ul>
+                        {% for connection in figure.technical_data.connections.next.associate %}
+                        <li>{{ connection }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                <div class="connection-group">
+                    <h4>Member:</h4>
+                    <ul>
+                        {% for connection in figure.technical_data.connections.next.member %}
+                        <li>{{ connection }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+
+                {% elif dance_style == 'latin' %}
+                <div class="connection-group">
+                    <h4>Продвинутые фигуры:</h4>
+                    <ul>
+                        {% for connection in figure.technical_data.connections.next.advanced %}
+                        <li>{{ connection }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+
+    {% if total_figures > 1 %}
+    <div class="figure-pagination">
+        {% if figure_index > 0 %}
+        <a href="{{ url_for('figure_detail', dance_name=dance_key, figure_index=figure_index-1) }}"
+           class="pagination-btn prev-btn">
+            ← Предыдущая фигура
+        </a>
+        {% endif %}
+
+        {% if figure_index < total_figures - 1 %}
+        <a href="{{ url_for('figure_detail', dance_name=dance_key, figure_index=figure_index+1) }}"
+           class="pagination-btn next-btn">
+            Следующая фигура →
+        </a>
+        {% endif %}
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const tableRows = document.querySelectorAll('.step-row');
+    tableRows.forEach(row => {
+        row.addEventListener('mouseenter', function() {
+            this.style.backgroundColor = '#e3f2fd';
+        });
+        row.addEventListener('mouseleave', function() {
+            this.style.backgroundColor = '';
+        });
+    });
+});
+</script>
+{% endblock %}

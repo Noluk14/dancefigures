@@ -1,0 +1,798 @@
+/* static/css/style.css */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f8f9fa;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Навигация */
+.navbar {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 1rem 0;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.nav-logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+.nav-menu a {
+    color: white;
+    text-decoration: none;
+    transition: opacity 0.3s;
+}
+
+.nav-menu a:hover {
+    opacity: 0.8;
+}
+
+/* Герой секция */
+.hero {
+    text-align: center;
+    padding: 4rem 0;
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    color: white;
+    margin-bottom: 2rem;
+    border-radius: 0 0 20px 20px;
+}
+
+.hero h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    opacity: 0.9;
+}
+
+/* Сетки */
+.styles-grid,
+.dances-grid,
+.links-grid,
+.figures-grid {
+    display: grid;
+    gap: 2rem;
+    margin: 2rem 0;
+}
+
+.styles-grid {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+.dances-grid {
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+}
+
+.links-grid {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+
+.figures-grid {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+/* Карточки */
+.style-card,
+.dance-card,
+.quick-link,
+.figure-card {
+    background: white;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+    text-decoration: none;
+    color: inherit;
+}
+
+.dance-card:hover,
+.quick-link:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+.style-card h3,
+.dance-card h3,
+.quick-link h3 {
+    color: #667eea;
+    margin-bottom: 1rem;
+}
+
+.dance-style {
+    color: #764ba2;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+}
+
+.dance-level {
+    color: #666;
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+}
+
+.view-more {
+    color: #667eea;
+    font-weight: bold;
+    margin-top: 1rem;
+    display: block;
+}
+
+/* Сложность */
+.difficulty {
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.difficulty-легкая {
+    background: #d4edda;
+    color: #155724;
+}
+
+.difficulty-средняя {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.difficulty-сложная {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+/* Заголовки секций */
+section {
+    margin: 3rem 0;
+}
+
+section h2 {
+    color: #333;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 3px solid #667eea;
+}
+
+/* Фильтры */
+.filter-controls {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 10px;
+    margin: 1rem 0;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.filter-controls label {
+    margin-right: 1rem;
+    font-weight: bold;
+}
+
+.filter-controls select {
+    padding: 0.5rem;
+    border: 2px solid #667eea;
+    border-radius: 5px;
+    background: white;
+}
+
+/* Детали танца */
+.dance-detail-header {
+    background: white;
+    padding: 2rem;
+    border-radius: 10px;
+    margin: 2rem 0;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.dance-meta {
+    display: flex;
+    gap: 2rem;
+    margin: 1rem 0;
+}
+
+.dance-meta span {
+    background: #667eea;
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+}
+
+/* Список фигур */
+.figure-item {
+    background: white;
+    padding: 1.5rem;
+    margin: 1rem 0;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    border-left: 4px solid #667eea;
+}
+
+.figure-stats {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.figure-stats .stat {
+    background: #f8f9fa;
+    padding: 0.25rem 0.75rem;
+    border-radius: 15px;
+    font-size: 0.8rem;
+}
+
+/* Футер */
+footer {
+    background: #333;
+    color: white;
+    text-align: center;
+    padding: 2rem 0;
+    margin-top: 4rem;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .nav-container {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .nav-menu {
+        gap: 1rem;
+    }
+
+    .hero h1 {
+        font-size: 2rem;
+    }
+
+    .dances-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dance-meta {
+        flex-direction: column;
+        gap: 1rem;
+    }
+}
+
+
+/* Стили для таблицы шагов */
+.steps-table-section {
+    margin: 2rem 0;
+}
+
+.dancer-section {
+    margin-bottom: 3rem;
+    background: white;
+    border-radius: 10px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.dancer-title {
+    color: #667eea;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #667eea;
+}
+
+.steps-table-container {
+    overflow-x: auto;
+    margin: 1rem 0;
+}
+
+.steps-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+}
+
+.steps-table th {
+    background: #667eea;
+    color: white;
+    padding: 0.75rem;
+    text-align: left;
+    font-weight: bold;
+    border: 1px solid #5566dd;
+}
+
+.steps-table td {
+    padding: 0.75rem;
+    border: 1px solid #ddd;
+    vertical-align: top;
+}
+
+.steps-table tbody tr:nth-child(even) {
+    background: #f8f9fa;
+}
+
+.steps-table tbody tr:hover {
+    background: #e9ecef;
+}
+
+.figure-steps-header {
+    background: white;
+    padding: 2rem;
+    border-radius: 10px;
+    margin-bottom: 2rem;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.back-button {
+    display: inline-block;
+    margin-bottom: 1rem;
+    color: #667eea;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.back-button:hover {
+    text-decoration: underline;
+}
+
+.figure-info h1 {
+    color: #333;
+    margin-bottom: 1rem;
+}
+
+.figure-meta {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+}
+
+.figure-meta span {
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+}
+
+.dance-name {
+    background: #764ba2;
+    color: white;
+}
+
+.figure-description {
+    color: #666;
+    line-height: 1.6;
+}
+
+.related-figures {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-top: 3rem;
+}
+
+.figures-column {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.figures-column h4 {
+    color: #667eea;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #ddd;
+}
+
+.role-figures {
+    margin-bottom: 1rem;
+}
+
+.role-figures strong {
+    color: #333;
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.role-figures ul {
+    list-style: none;
+    padding-left: 1rem;
+}
+
+.role-figures li {
+    padding: 0.25rem 0;
+    color: #666;
+    position: relative;
+}
+
+.role-figures li:before {
+    content: "•";
+    color: #667eea;
+    position: absolute;
+    left: -1rem;
+}
+
+.navigation-links {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid #ddd;
+}
+
+.nav-link {
+    padding: 0.75rem 1.5rem;
+    background: #667eea;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: background 0.3s;
+}
+
+.nav-link:hover {
+    background: #764ba2;
+}
+
+.no-steps-info {
+    background: #fff3cd;
+    color: #856404;
+    padding: 2rem;
+    border-radius: 10px;
+    text-align: center;
+    margin: 2rem 0;
+    border: 1px solid #ffeaa7;
+}
+
+.has-details {
+    background: #d4edda !important;
+    color: #155724 !important;
+}
+
+@media (max-width: 768px) {
+    .related-figures {
+        grid-template-columns: 1fr;
+    }
+
+    .steps-table {
+        font-size: 0.8rem;
+    }
+
+    .steps-table th,
+    .steps-table td {
+        padding: 0.5rem;
+    }
+
+    .navigation-links {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .nav-link {
+        text-align: center;
+    }
+}
+
+/* Общие стили для таблицы */
+.table-title {
+    color: #2c3e50;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid #1976d2;
+}
+
+.style-info {
+    color: #667eea;
+    font-weight: bold;
+    margin-top: 0.5rem;
+}
+
+/* ТАБЛИЦА ДЛЯ STANDARD ТАНЦЕВ */
+.standard-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    margin-bottom: 2rem;
+}
+
+.standard-table th,
+.standard-table td {
+    padding: 0.5rem;
+    text-align: center;
+    border: 1px solid #ddd;
+}
+
+/* Ширины колонок для Standard */
+.standard-table .step-col { width: 5%; }
+.standard-table .position-col { width: 10%; }
+.standard-table .footwork-col { width: 8%; }
+.standard-table .alignment-col { width: 12%; }
+.standard-table .turn-col { width: 20%; }
+.standard-table .rise-fall-col { width: 15%; }
+.standard-table .cbm-col { width: 5%; }
+.standard-table .sway-col { width: 5%; }
+.standard-table .rhythm-col { width: 5%; }
+
+/* ТАБЛИЦА ДЛЯ LATIN ТАНЦЕВ */
+.latin-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    margin-bottom: 2rem;
+}
+
+.latin-table th,
+.latin-table td {
+    padding: 0.5rem;
+    text-align: center;
+    border: 1px solid #ddd;
+}
+
+/* Ширины колонок для Latin */
+.latin-table .step-col { width: 8%; }
+.latin-table .rhythm-col { width: 8%; }
+.latin-table .beat-col { width: 10%; }
+.latin-table .position-col { width: 15%; }
+.latin-table .footwork-col { width: 12%; }
+.latin-table .action-col { width: 20%; }
+.latin-table .turn-col { width: 27%; }
+
+/* Специальные стили для Latin таблицы */
+.latin-table .note-row {
+    background-color: #fff3cd;
+    font-style: italic;
+}
+
+.latin-table .note-row td {
+    padding: 0.75rem;
+    text-align: center;
+    border-top: 2px solid #ffc107;
+}
+
+/* Общие стили для обеих таблиц */
+.table-header {
+    background: linear-gradient(135deg, #2c3e50 0%, #4a6491 100%);
+    color: white;
+    font-weight: bold;
+}
+
+.table-header th {
+    padding: 0.75rem 0.5rem;
+    font-size: 0.85rem;
+    white-space: nowrap;
+}
+
+.section-header {
+    background: linear-gradient(to right, #e3f2fd, #bbdefb);
+    font-size: 0.95rem;
+}
+
+.section-header td {
+    padding: 0.75rem;
+    border-left: none;
+    border-right: none;
+    border-top: 2px solid #1976d2;
+    border-bottom: 2px solid #1976d2;
+}
+
+.step-row:nth-child(even) {
+    background-color: #f8f9fa;
+}
+
+.step-row:nth-child(odd) {
+    background-color: white;
+}
+
+.step-number {
+    font-weight: bold;
+    color: #1976d2;
+    background-color: #e8f4fe;
+}
+
+/* Выравнивание текста для колонок с описанием */
+.turn {
+    text-align: left !important;
+    padding-left: 1rem !important;
+}
+
+.rise-fall {
+    text-align: left !important;
+    padding-left: 1rem !important;
+}
+
+.cbm, .sway, .rhythm {
+    font-weight: bold;
+}
+
+/* Легенды */
+.standard-legend {
+    background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+    border-left: 4px solid #1976d2;
+}
+
+.latin-legend {
+    background: linear-gradient(135deg, #fce4ec 0%, #f8bbd9 100%);
+    border-left: 4px solid #e91e63;
+}
+
+.legend-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 0.75rem;
+}
+
+.legend-item {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.legend-label {
+    font-weight: bold;
+    color: #1976d2;
+    min-width: 60px;
+}
+
+.latin-legend .legend-label {
+    color: #e91e63;
+}
+
+.legend-text {
+    color: #555;
+    font-size: 0.9rem;
+}
+
+/* Адаптивность */
+@media (max-width: 1200px) {
+    .technical-table {
+        font-size: 0.85rem;
+    }
+
+    .table-header th {
+        font-size: 0.8rem;
+    }
+}
+
+@media (max-width: 992px) {
+    .technical-table-container {
+        padding: 1rem;
+    }
+
+    .connections-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .legend-grid {
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .technical-table {
+        font-size: 0.8rem;
+    }
+
+    .technical-table th,
+    .technical-table td {
+        padding: 0.4rem 0.3rem;
+    }
+
+    .table-header th {
+        font-size: 0.75rem;
+        padding: 0.5rem 0.3rem;
+    }
+
+    .legend-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .figure-pagination {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .pagination-btn {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+/* Вертикальный скролл для таблиц на мобильных */
+@media (max-width: 576px) {
+    .technical-table-container {
+        padding: 0.5rem;
+        overflow-x: auto;
+    }
+
+    .standard-table {
+        min-width: 1000px;
+    }
+
+    .latin-table {
+        min-width: 800px;
+    }
+
+    .figure-header h1 {
+        font-size: 1.8rem;
+    }
+}
+.error-container {
+    text-align: center;
+    padding: 4rem 2rem;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    margin: 2rem auto;
+    max-width: 600px;
+}
+
+.error-container h1 {
+    font-size: 6rem;
+    color: #667eea;
+    margin-bottom: 1rem;
+}
+
+.error-container h2 {
+    font-size: 2rem;
+    color: #333;
+    margin-bottom: 1.5rem;
+}
+
+.error-container p {
+    font-size: 1.1rem;
+    color: #666;
+    margin-bottom: 2rem;
+}
+
+.back-home-btn {
+    display: inline-block;
+    padding: 0.75rem 2rem;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    text-decoration: none;
+    border-radius: 25px;
+    font-weight: bold;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.back-home-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+.no-technical-data {
+    background: white;
+    padding: 2rem;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    margin: 2rem 0;
+}
+
+.no-technical-data p {
+    margin-bottom: 1rem;
+    color: #666;
+}

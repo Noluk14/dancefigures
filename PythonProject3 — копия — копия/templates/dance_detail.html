@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}{{ dance.name }} - Бальные танцы{% endblock %}
+
+{% block content %}
+<div class="dance-detail-header">
+    <h1>{{ dance.name }}</h1>
+    <div class="dance-meta">
+        <span class="dance-level">Мин. уровень танцора: {{ dance.level }}</span>
+        <span class="dance-style">Стиль: {{ dance.style }}</span>
+    </div>
+    <p class="dance-description">{{ dance.description }}</p>
+</div>
+
+<section class="dance-figures">
+    <h2>Фигуры {{ dance.name }}</h2>
+
+    {% if figures %}
+    <div class="figures-list">
+        {% for figure in figures %}
+        <div class="figure-item">
+            <h3>
+                <a href="{{ url_for('figure_detail', dance_name=dance_key, figure_index=loop.index0) }}">
+                    {{ figure.name }}
+                </a>
+            </h3>
+            <div class="figure-content">
+                <p><strong>Описание:</strong> {{ figure.description }}</p>
+                <div class="figure-stats">
+                    <span class="stat">Шаги: {{ figure.steps }}</span>
+                    <span class="stat difficulty-{{ figure.difficulty.lower() }}">
+                        Мин. уровень танцора: {{ figure.difficulty }}
+                    </span>
+
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="no-figures">
+        <p>Фигуры для этого танца пока не добавлены.</p>
+    </div>
+    {% endif %}
+</section>
+
+<div class="back-link">
+    <a href="{{ url_for('figures') }}?dance_type={{ dance_key }}">← Все фигуры {{ dance.name }}</a>
+</div>
+{% endblock %}
+
+{% block styles %}
+<style>
+.figure-item h3 a {
+    color: #667eea;
+    text-decoration: none;
+}
+
+.figure-item h3 a:hover {
+    text-decoration: underline;
+}
+
+.has-details {
+    background: #d4edda !important;
+    color: #155724 !important;
+}
+</style>
+{% endblock %}
